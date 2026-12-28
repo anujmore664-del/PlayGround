@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const browser=await chromium.launch({headless:true,args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
+const page=await browser.newPage({viewport:{width:1280,height:720}});
+const errors=[];page.on('console',m=>{if(m.type()==='error') errors.push(m.text())});page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:3002/',{waitUntil:'networkidle'});
+await page.waitForTimeout(1200);
+await page.screenshot({path:'/home/runner/work/PlayGround/PlayGround/screenshots/menu.jpg',type:'jpeg',quality:82});
+await page.click('#playBtn');await page.waitForTimeout(1200);
+await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowUp');await page.waitForTimeout(500);await page.keyboard.press('ArrowDown');await page.waitForTimeout(2200);
+await page.screenshot({path:'/home/runner/work/PlayGround/PlayGround/screenshots/current.jpg',type:'jpeg',quality:82});
+await page.click('#pauseBtn');await page.waitForTimeout(300);
+const pauseVisible=await page.locator('#pauseScreen').isVisible();
+await page.click('#resumeBtn');await page.waitForTimeout(500);
+const hudVisible=await page.locator('#hud').isVisible();
+console.log(JSON.stringify({pauseVisible,hudVisible,errors},null,2));
+await browser.close();
