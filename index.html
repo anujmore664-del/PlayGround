@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101914">
+  <title>Relic Run — Temple of the Canopy</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="Relic Run jungle runner game">
+    <canvas id="world" aria-label="3D jungle temple game"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Relic Run home"><span class="brand-mark">R</span><span>RELIC<span class="brand-light">RUN</span></span></a>
+      <div class="run-state"><span class="live-dot"></span><span id="state-label">READY TO RUN</span></div>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound" title="Toggle sound"><span id="sound-icon">♪</span></button>
+    </header>
+    <section class="hud" aria-label="Run statistics">
+      <div class="stat-card"><span class="stat-label">DISTANCE</span><strong id="distance">000</strong><small>m</small></div>
+      <div class="coin-card"><span class="coin-icon">✦</span><strong id="coins">0</strong><span class="stat-label">RELICS</span></div>
+      <div class="stat-card best-card"><span class="stat-label">BEST RUN</span><strong id="best">000</strong><small>m</small></div>
+    </section>
+    <div class="speed-ribbon" id="speed-ribbon"><span>CANOPY DASH</span><i></i><span id="speed-text">PACE 1</span></div>
+    <section id="welcome" class="overlay welcome-overlay">
+      <div class="intro-card">
+        <p class="eyebrow"><span></span> TEMPLE OF THE CANOPY</p>
+        <h1>Run wild.<br><em>Stay legendary.</em></h1>
+        <p class="intro-copy">The old bridge is crumbling. The guardian is close. Keep moving, collect the sun relics and make it out of the jungle.</p>
+        <div class="control-hint"><span>←</span><span>→</span><span class="hint-copy">CHANGE LANES</span><span class="hint-divider"></span><span class="keycap">↑</span><span class="hint-copy">JUMP</span><span class="keycap">↓</span><span class="hint-copy">SLIDE</span></div>
+        <button id="start-button" class="primary-button">START RUN <span>↗</span></button>
+        <p class="touch-note">Touch controls are ready · Best played with sound</p>
+      </div>
+      <div class="welcome-decoration" aria-hidden="true"><span>01</span><b>THE<br>EXPEDITION</b><i></i></div>
+    </section>
+    <section id="gameover" class="overlay gameover-overlay" hidden>
+      <div class="intro-card result-card">
+        <p class="eyebrow"><span></span> THE JUNGLE CLAIMS ANOTHER</p>
+        <h2>Run ended.<br><em>Not the story.</em></h2>
+        <div class="result-stats"><div><span>DISTANCE</span><strong id="final-distance">0 m</strong></div><div><span>RELICS FOUND</span><strong id="final-coins">0</strong></div></div>
+        <button id="restart-button" class="primary-button">RUN IT BACK <span>↗</span></button>
+        <p class="touch-note">Tap to restart · You can do better</p>
+      </div>
+    </section>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <nav class="mobile-controls" aria-label="Touch game controls">
+      <div class="move-controls"><button data-action="left" aria-label="Move left"><span>‹</span><small>LEFT</small></button><button data-action="right" aria-label="Move right"><span>›</span><small>RIGHT</small></button></div>
+      <div class="action-controls"><button data-action="slide" class="slide-control" aria-label="Slide"><span>⌄</span><small>SLIDE</small></button><button data-action="jump" class="jump-control" aria-label="Jump"><span>⌃</span><small>JUMP</small></button></div>
+    </nav>
+    <footer class="bottom-note"><span>← → MOVE</span><i></i><span>↑ JUMP</span><i></i><span>↓ SLIDE</span></footer>
+  </main>
+</body>
+</html>
