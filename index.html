@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#101a1c" />
+  <title>GAME 10 — Indian City Life</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-canvas"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">10</span><div><b>GAME 10</b><small>INDIAN CITY LIFE</small></div></div>
+      <div class="top-stats"><div class="pill"><span class="live-dot"></span><span id="weather-label">CLEAR SKY</span></div><div class="pill"><span class="sun-icon">☀</span><span id="clock">08:42</span></div><div class="cash"><span>₹</span><b id="money">320</b></div></div>
+    </header>
+    <section class="mission-card">
+      <div class="mission-heading"><span class="mission-icon">✦</span><div><small id="mission-kicker">CITY EXPLORER</small><b id="mission-title">A new day in Mumbai</b></div><span class="mission-count" id="mission-count">0 / 0</span></div>
+      <div class="mission-copy" id="mission-copy">Find your auto and take a passenger across the city.</div>
+      <div class="mission-progress"><i id="mission-progress"></i></div>
+      <div class="mission-footer"><span id="mission-distance">MISSION AVAILABLE</span><span id="mission-reward">+ ₹180</span></div>
+    </section>
+    <div class="minimap-wrap"><canvas id="minimap" width="160" height="160"></canvas><div class="map-caption"><span class="map-dot"></span> MUMBAI • CITY CENTRE</div></div>
+    <div class="location-tag"><span class="pin">⌖</span><div><b id="location-name">FORT DISTRICT</b><small id="location-sub">SOUTH MUMBAI</small></div></div>
+    <div id="toast" class="toast"></div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <section class="controls">
+      <div class="left-controls"><div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob" id="joy-knob"></div></div><span class="joy-label">MOVE</span></div></div>
+      <div class="right-controls">
+        <button class="round-btn jump-btn" id="jump-btn"><span>↑</span><small>JUMP</small></button>
+        <button class="round-btn enter-btn" id="enter-btn"><span>↗</span><small>ENTER</small></button>
+        <div class="vehicle-controls" id="vehicle-controls"><button class="pedal reverse" id="reverse-btn"><span>◀</span><small>REVERSE</small></button><button class="pedal brake" id="brake-btn"><span>Ⅱ</span><small>BRAKE</small></button><button class="pedal gas" id="gas-btn"><span>▲</span><small>ACCELERATE</small></button></div>
+        <button class="round-btn exit-btn" id="exit-btn"><span>↙</span><small>EXIT</small></button>
+      </div>
+    </section>
+    <div class="speedometer" id="speedometer"><div><b id="speed">00</b><small>KM/H</small></div><span class="gear">D</span></div>
+    <div class="interaction-hint" id="interaction-hint">WALK TO YOUR AUTO-RICKSHAW <kbd>E</kbd></div>
+    <div class="mobile-tip" id="mobile-tip">TIP: USE WASD OR THE JOYSTICK TO EXPLORE</div>
+    <button id="sound-btn" class="sound-btn" aria-label="Toggle sound">♫</button>
+    <button id="weather-btn" class="weather-btn" aria-label="Change weather">☼</button>
+    <div id="rain-layer"></div>
+    <div id="start-screen" class="start-screen"><div class="start-card"><div class="start-emblem">10</div><p class="eyebrow">A CITY THAT NEVER STANDS STILL</p><h1>INDIAN<br/><em>CITY LIFE</em></h1><p class="start-copy">Take the wheel. Meet the city.<br/>Your story starts on the streets of Mumbai.</p><button id="start-btn">START EXPLORING <span>→</span></button><div class="start-foot">OPEN WORLD • PASSENGER MISSIONS • YOUR CITY</div></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
