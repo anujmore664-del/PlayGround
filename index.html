@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#071b16">
+  <title>Canopy Run — Relic of the Lost Temple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Canopy Run endless runner">
+    <canvas id="game-canvas" aria-label="3D jungle temple running game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Canopy Run home"><span class="brand-mark">✦</span><span>CANOPY<span class="brand-light"> RUN</span></span></a>
+      <div class="hud">
+        <div class="hud-chip"><span class="chip-icon">◈</span><span id="coin-count">000</span></div>
+        <div class="hud-chip score-chip"><span class="chip-label">DISTANCE</span><span id="distance-count">0 m</span></div>
+      </div>
+      <button id="pause-button" class="icon-button" aria-label="Pause game" title="Pause">Ⅱ</button>
+    </header>
+    <div class="game-badge"><span class="live-dot"></span><span id="status-text">TEMPLE TRAIL</span></div>
+    <section id="start-screen" class="screen visible">
+      <div class="intro-card">
+        <span class="eyebrow">A WILD NEW ADVENTURE</span>
+        <h1>Run the<br><em>forgotten</em> wild.</h1>
+        <p>Race through the overgrown temples, gather relics, and stay one step ahead of the guardian.</p>
+        <button id="start-button" class="primary-button">START YOUR RUN <span>↗</span></button>
+        <div class="control-hint"><span>←</span><span>→</span><small>MOVE</small><span class="hint-divider"></span><span>↑</span><small>JUMP</small><span>↓</span><small>SLIDE</small></div>
+      </div>
+      <div class="edition-note">FIELD NOTES <b>NO. 07</b><span>·</span> THE EMERALD RUINS</div>
+    </section>
+    <section id="pause-screen" class="screen">
+      <div class="modal-card compact-card"><span class="eyebrow">TAKE A BREATHER</span><h2>Run paused</h2><p>The jungle can wait.</p><button id="resume-button" class="primary-button">KEEP RUNNING <span>↗</span></button><button id="pause-restart" class="text-button">Start a fresh run</button></div>
+    </section>
+    <section id="gameover-screen" class="screen">
+      <div class="modal-card"><span class="eyebrow">THE TRAIL ENDS HERE</span><h2>So close to<br><em>the relic.</em></h2><div class="result-grid"><div><span>DISTANCE</span><b id="final-distance">0 m</b></div><div><span>RELICS</span><b id="final-coins">0</b></div><div><span>BEST RUN</span><b id="best-distance">0 m</b></div></div><button id="restart-button" class="primary-button">RUN IT BACK <span>↗</span></button><p class="restart-tip">Tap, press space, or hit enter to try again</p></div>
+    </section>
+    <div class="powerup-toast" id="powerup-toast"></div>
+    <div class="touch-controls" aria-label="Touch controls">
+      <button data-action="left" aria-label="Move left">‹</button><button data-action="jump" aria-label="Jump">↑</button><button data-action="slide" aria-label="Slide">↓</button><button data-action="right" aria-label="Move right">›</button>
+    </div>
+    <div class="desktop-controls"><span>← →</span> MOVE <i></i><span>SPACE</span> JUMP <i></i><span>↓</span> SLIDE</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
