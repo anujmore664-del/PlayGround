@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131c" />
+  <title>APEX // Sunset Grand Prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Apex Racing home"><span class="brand-mark">A</span><span>APEX<span class="brand-light">/RACING</span></span></a>
+      <div class="event-label"><span class="live-dot"></span> SEASON 04 <span class="slash">/</span> GRAND PRIX</div>
+      <div class="top-right"><span class="weather-chip"><span class="weather-icon">◒</span> <span id="weatherText">LIGHT RAIN</span></span><span class="round-label">ROUND 08 <i>—</i> 20:14</span><button class="sound-button" id="soundButton" aria-label="Toggle sound">♫</button></div>
+    </header>
+
+    <section class="race-heading">
+      <div><p class="eyebrow">COASTAL NIGHT SERIES <span>•</span> CIRCUIT 08</p><h1>GOLDEN <em>HOUR</em></h1><p class="heading-sub">The sun goes down. The lights come on. <b>Make your move.</b></p></div>
+      <div class="track-badge"><div class="badge-track" aria-hidden="true"><svg viewBox="0 0 74 52"><path d="M13 30c-7-2-7-14 3-17l19-5c7-2 12 1 13 7l2 8c1 4 5 5 9 5s7 3 6 8-5 7-10 6l-12-2c-7-1-9-6-10-11l-2-9-12 3c-4 1-4 5-1 7l9 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="badge-label">THE CIRCUIT</span><strong>Port Azure</strong><small>4.82 KM <i>·</i> 16 TURNS</small></div></div>
+    </section>
+
+    <section class="race-layout">
+      <aside class="side-panel left-panel">
+        <div class="panel-kicker"><span>LIVE TIMING</span><span class="timing-dot">●</span></div>
+        <div class="position-block"><span class="position-number" id="positionNum">P4</span><span class="position-caption">YOUR POSITION</span></div>
+        <div class="divider"></div>
+        <div class="standings-head"><span>DRIVER</span><span>GAP</span></div>
+        <ol class="standings" id="standings"></ol>
+        <div class="left-footer"><span class="flag-icon">▥</span><span>TRACK STATUS</span><b>WET</b></div>
+      </aside>
+
+      <div class="track-frame">
+        <div class="canvas-wrap"><canvas id="raceCanvas" aria-label="Top-down racing game track"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="track-topline"><span><i class="tiny-live"></i> ONBOARD <b>CAM 01</b></span><span class="track-weather">☂ &nbsp;WET TRACK <b>·</b> <span id="clock">20:14:08</span></span></div>
+          <div class="canvas-bottomline"><span><b>PORT AZURE</b> <i>·</i> SUNSET CIRCUIT</span><span class="surface-label"><span class="surface-dot"></span> ASPHALT <i>82°</i></span></div>
+          <div class="start-overlay" id="startOverlay"><div class="start-card"><div class="start-icon">↗</div><span class="eyebrow">READY WHEN YOU ARE</span><h2>TAKE THE<br><em>RACING LINE.</em></h2><p>Hold throttle. Find a gap. Own the corner.</p><button id="startButton">START RACE <span>→</span></button><div class="start-controls"><span>W / ↑ <b>THROTTLE</b></span><span>A D / ← → <b>STEER</b></span></div></div></div>
+          <div class="pause-overlay hidden" id="pauseOverlay"><div><span>RACE PAUSED</span><small>Press <b>SPACE</b> to continue</small></div></div>
+        </div>
+      </div>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-kicker"><span>YOUR GARAGE</span><span class="garage-dots">•••</span></div>
+        <div class="driver-card"><div class="driver-photo"><div class="helmet"></div><span class="driver-number">27</span></div><div class="driver-name">ALEX<br><b>MORGAN</b></div><span class="team-tag">AZURE GP</span></div>
+        <div class="car-swatch"><div class="car-art"><span></span></div><div><b>VORTEX X27</b><small>HYBRID · V6 TURBO</small></div><i class="swatch-dot"></i></div>
+        <div class="telemetry"><div class="telemetry-head"><span>TELEMETRY</span><span>LIVE <i>●</i></span></div><div class="speed-row"><div><strong id="speed">000</strong><span>KM/H</span></div><div class="gear-box"><small>GEAR</small><b id="gear">N</b></div></div><div class="rpm"><div class="rpm-label"><span>RPM</span><span id="rpmValue">0</span></div><div class="rpm-track"><i id="rpmBar"></i><b></b><b></b><b></b></div></div><div class="mini-readings"><div><span>ERS</span><b><i class="ers-fill"></i> 78%</b></div><div><span>TYRES</span><b><i class="tyre-icon">◉</i> INTER</b></div></div></div>
+      </aside>
+    </section>
+
+    <section class="bottom-row">
+      <div class="lap-panel"><span class="bottom-label">LAP</span><b id="lapCurrent">01</b><span class="lap-divider">/</span><span id="lapTotal">05</span><div class="lap-progress"><i id="lapProgress"></i></div><span class="lap-progress-label" id="lapPercent">0%</span></div>
+      <div class="timing-panel"><div><span class="bottom-label">LAST LAP</span><b id="lastLap">—:—.---</b></div><div><span class="bottom-label">BEST LAP</span><b id="bestLap">—:—.---</b></div><div class="gap-box"><span class="bottom-label">GAP TO LEADER</span><b id="leaderGap">+8.240</b></div></div>
+      <div class="controls-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>DRIVE</span><span class="hint-sep"></span><span class="keycap wide">SPACE</span><span>PAUSE</span></div>
+    </section>
+    <footer><span>APEX MOTORSPORTS <i>©</i> 2026</span><span>RACE CONTROL <b>● GREEN FLAG</b></span><span>V 2.08.14 <i>·</i> PORT AZURE GP</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
